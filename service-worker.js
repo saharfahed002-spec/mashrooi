@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mashrooi-v92.27';
+const CACHE_NAME = 'mashrooi-v92.28';
 const ASSETS = [
   './',
   './index.html',

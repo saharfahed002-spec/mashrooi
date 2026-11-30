@@ -283,7 +283,7 @@ function submitSellerLogin() {
       slug: 'store-' + Math.floor(100 + Math.random() * 900),
       name,
       handle: username,
-      icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+      icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
       avatarUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80',
       cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
       promoTitle: `أهلاً بكم في متجر ${name} على منصة مشروعي`,
@@ -510,7 +510,7 @@ function renderStoreAvatar(store, cls = 'play-store-icon') {
   if (store.avatarUrl) {
     return `<div class="${cls}"><img src="${store.avatarUrl}" alt="${store.name}" /></div>`;
   }
-  return `<div class="${cls}">${store.icon || '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />'}</div>`;
+  return `<div class="${cls}">${store.icon || '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />'}</div>`;
 }
 
 
@@ -818,7 +818,7 @@ async function loadStoresFromSupabase() {
         slug: row.id,
         name: row.name || "متجر",
         handle: row.handle || "",
-        icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+        icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
         avatarUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80",
         cover: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
         promoTitle: `أهلاً بكم في متجر ${row.name || ""} على منصة مشروعي`,
@@ -1129,13 +1129,13 @@ function addToCart(productId, selectedOption = null) {
   if (existing) existing.qty += 1;
   else state.cart.push({ productId, qty: 1, option: opt });
   saveState();
-  showToast('تمت إضافة المنتج إلى السلة <img src="https://i.postimg.cc/BZTSgb3f/In-Shot-20261129-052952625.jpg" alt="السلة" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-cart-custom.jpg\';" />');
+  showToast('تمت إضافة المنتج إلى السلة <img src="./assets/icon-cart-custom.jpg" alt="السلة" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-cart-custom.jpg\';" />');
 }
 
 function shareProductWhatsApp(productId) {
   const p = state.products.find(x => x.id === productId);
   const s = state.stores.find(x => x.id === p.storeId);
-  const text = `✨ منتج مميز على منصة *مشروعي*:\n🛍️ *${p.name}*\n<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> المتجر: ${s.name} (${s.gov})\n💰 السعر: ${formatYER(p.price)}\n⏱️ التجهيز: ${p.prepTime}\nاطلبه الآن مباشرة عبر واتساب!`;
+  const text = `✨ منتج مميز على منصة *مشروعي*:\n🛍️ *${p.name}*\n<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> المتجر: ${s.name} (${s.gov})\n💰 السعر: ${formatYER(p.price)}\n⏱️ التجهيز: ${p.prepTime}\nاطلبه الآن مباشرة عبر واتساب!`;
   window.open(`https://wa.me/${s.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
 }
 
@@ -1148,7 +1148,7 @@ function openProductModal(productId) {
   modal.innerHTML = `
     <img src="${p.image}" style="width:100%;height:200px;object-fit:cover;border-radius:14px;margin-bottom:12px;" />
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <span style="color:var(--primary);font-weight:700;font-size:13px;cursor:pointer;" onclick="openStoreModal('${s.id}')"><img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> ${s.name} (${s.gov} - ${s.city})</span>
+      <span style="color:var(--primary);font-weight:700;font-size:13px;cursor:pointer;" onclick="openStoreModal('${s.id}')"><img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> ${s.name} (${s.gov} - ${s.city})</span>
       <span style="font-size:12px;background:var(--primary-light);padding:3px 8px;border-radius:8px;">المتوفر: ${p.stock}</span>
     </div>
     <h3 style="font-size:20px;margin-bottom:6px;">${p.name}</h3>
@@ -1209,7 +1209,7 @@ function openStoreModal(storeId) {
       const hasFee = s.deliveryFee !== null && s.deliveryFee !== undefined && String(s.deliveryFee).trim() !== '' && Number(s.deliveryFee) > 0;
       if (!hasNote && !hasFee) return '';
       return `<div style="font-size:12px;background:var(--primary-light);padding:8px 12px;border-radius:10px;margin-bottom:12px;">
-        <img src="https://i.postimg.cc/DwMnZbrC/In-Shot-20261129-053043524.jpg" alt="الشاحنة" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-truck-custom.jpg\';" /> <strong>التوصيل:</strong>${hasNote ? ` ${s.deliveryNote.trim()}` : ''}${hasFee ? ` (${formatYER(Number(s.deliveryFee))})` : ''}
+        <img src="./assets/icon-truck-custom.jpg" alt="الشاحنة" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-truck-custom.jpg\';" /> <strong>التوصيل:</strong>${hasNote ? ` ${s.deliveryNote.trim()}` : ''}${hasFee ? ` (${formatYER(Number(s.deliveryFee))})` : ''}
       </div>`;
     })()}
     <h4 style="margin-bottom:8px;">منشورات ومنتجات المتجر</h4>
@@ -1237,7 +1237,7 @@ function openStoreRegistrationModal() {
   const activeGovs = state.governorates.filter(g => g.active);
   const modal = document.getElementById('storeRegModal');
   modal.innerHTML = `
-    <h3 style="margin-bottom:4px;"><img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> إنشاء حساب مشروع / متجر جديد</h3>
+    <h3 style="margin-bottom:4px;"><img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> إنشاء حساب مشروع / متجر جديد</h3>
     <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">
       سجّل مشروعك المنزلي أو متجرك لبدء نشر المنتجات وتخصيص البروفايل ومتابعة عدد الزوار.
     </p>
@@ -1327,7 +1327,7 @@ function submitStoreRegistration() {
     slug: 'store-' + Math.floor(100 + Math.random() * 900),
     name,
     handle,
-    icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+    icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
     avatarUrl: avatarUrl || 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80',
     cover: avatarUrl || 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
     promoTitle: `أهلاً بكم في متجر ${name} على منصة مشروعي`,
@@ -1416,7 +1416,7 @@ function renderCartPage() {
   const main = document.getElementById('mainContent');
   if (state.cart.length === 0) {
     main.innerHTML = `<div class="panel" style="text-align:center;padding:30px;">
-      <h3>سلة المشتريات فارغة <img src="https://i.postimg.cc/BZTSgb3f/In-Shot-20261129-052952625.jpg" alt="السلة" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-cart-custom.jpg\';" /></h3>
+      <h3>سلة المشتريات فارغة <img src="./assets/icon-cart-custom.jpg" alt="السلة" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-cart-custom.jpg\';" /></h3>
       <p style="color:var(--text-muted);margin:8px 0 14px;">تصفح منتجات الأسر المنتجة والمشاريع المنزلية وأضف ما يعجبك.</p>
       <button class="btn btn-primary" onclick="navigateTo('home')">تصفح المنتجات</button>
     </div>`;
@@ -1443,7 +1443,7 @@ function renderCartPage() {
 
       return `
         <div class="panel">
-          <strong><img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> ${store.name} (${store.gov})</strong>
+          <strong><img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> ${store.name} (${store.gov})</strong>
           ${items.map(x => `
             <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;">
               <div>
@@ -1985,7 +1985,7 @@ function renderAdminDashboard() {
     </div>
 
     <div class="panel">
-      <h3 style="margin-bottom:10px;"><img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> إدارة المتاجر والتوثيق (${stores.length})</h3>
+      <h3 style="margin-bottom:10px;"><img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> إدارة المتاجر والتوثيق (${stores.length})</h3>
       ${stores.length === 0 ? '<p style="font-size:13px;color:var(--text-muted);">لا توجد متاجر مسجلة بعد.</p>' : stores.map(s => `
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--primary-light);padding:10px 0;gap:8px;flex-wrap:wrap;">
           <div>
@@ -2161,7 +2161,7 @@ if ('serviceWorker' in navigator) {
       window.location.reload();
     }
   });
-  navigator.serviceWorker.register('./service-worker.js?v=92.27.10').then(reg => {
+  navigator.serviceWorker.register('./service-worker.js?v=92.28.10').then(reg => {
     reg.update().catch(() => {});
   }).catch(() => {});
 }
@@ -3228,7 +3228,7 @@ window.renderAdminDashboard = function() {
     </div>
 
     <div class="panel">
-      <h3 style="margin-bottom:10px;"><img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> المتاجر والتوثيق (${stores.length})</h3>
+      <h3 style="margin-bottom:10px;"><img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" /> المتاجر والتوثيق (${stores.length})</h3>
       ${stores.length === 0
         ? '<p style="font-size:13px;color:var(--text-muted);">لا توجد متاجر مسجلة حالياً.</p>'
         : stores.map(s => `
@@ -4451,7 +4451,7 @@ window.adminConfirmDeleteStore = async function(storeId) {
         slug: row.id,
         name: row.name || 'متجر',
         handle: row.handle || '',
-        icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+        icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
         avatarUrl: av,
         cover: av,
         promoTitle: `أهلاً بكم في متجر ${row.name || ''} على منصة مشروعي`,
@@ -5013,7 +5013,7 @@ window.adminConfirmDeleteStore = async function(storeId) {
             slug: 'store-' + Math.floor(100 + Math.random() * 900),
             name,
             handle: username,
-            icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+            icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
             avatarUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80',
             cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
             promoTitle: `أهلاً بكم في متجر ${name} على منصة مشروعي`,
@@ -5121,7 +5121,7 @@ window.adminConfirmDeleteStore = async function(storeId) {
       if (modalEl) {
         modalEl.innerHTML = `
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-            <img src="./assets/icon-192.png?v=92.27" alt="مشروعي" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid rgba(46,111,78,0.18);" />
+            <img src="./assets/icon-192.png?v=92.28" alt="مشروعي" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid rgba(46,111,78,0.18);" />
             <div>
               <h3 style="margin:0;font-size:16px;">تثبيت تطبيق مشروعي</h3>
               <span style="font-size:12px;color:var(--text-muted);">أيقونة التطبيق: مشروعي</span>
@@ -5187,7 +5187,7 @@ window.adminConfirmDeleteStore = async function(storeId) {
         slug: 'store-' + Math.floor(100 + Math.random() * 900),
         name: storeName,
         handle,
-        icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+        icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
         avatarUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80',
         cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
         promoTitle: `أهلاً بكم في متجر ${storeName} على منصة مشروعي`,
@@ -5519,7 +5519,7 @@ window.adminConfirmDeleteStore = async function(storeId) {
         slug: 'store-' + Math.floor(1000 + Math.random() * 9000),
         name,
         handle: username,
-        icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+        icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
         avatarUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80',
         cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
         promoTitle: `أهلاً بكم في متجر ${name} على منصة مشروعي`,
@@ -5560,7 +5560,7 @@ window.adminConfirmDeleteStore = async function(storeId) {
         slug: recoveredStoreId,
         name,
         handle: username,
-        icon: '<img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
+        icon: '<img src="./assets/icon-store-custom.jpg" alt="المتجر" class="inline-custom-icon" onerror="this.onerror=null;this.src=\'./assets/icon-store-custom.jpg\';" />',
         avatarUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80',
         cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
         promoTitle: `أهلاً بكم في متجر ${name} على منصة مشروعي`,
